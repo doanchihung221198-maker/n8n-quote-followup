@@ -1,0 +1,556 @@
+[
+  {
+    "flow": 2,
+    "case": "Q1 / open at 0",
+    "input": {
+      "quote": "Q1",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q1",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / open at 1",
+    "input": {
+      "quote": "Q1",
+      "event": "open",
+      "minute": 1
+    },
+    "expected": "DUPLICATE",
+    "actual": {
+      "id": "Q1",
+      "event": "open",
+      "now": 1,
+      "action": "DUPLICATE"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / tick at 1439",
+    "input": {
+      "quote": "Q1",
+      "event": "tick",
+      "minute": 1439
+    },
+    "expected": "WAIT",
+    "actual": {
+      "id": "Q1",
+      "event": "tick",
+      "now": 1439,
+      "action": "WAIT",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / tick at 1440",
+    "input": {
+      "quote": "Q1",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "DRAFT",
+    "actual": {
+      "id": "Q1",
+      "event": "tick",
+      "now": 1440,
+      "action": "DRAFT",
+      "draft": "Hi, do you have any questions about quote Q1? I can clarify the scope or timing."
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / tick at 1441",
+    "input": {
+      "quote": "Q1",
+      "event": "tick",
+      "minute": 1441
+    },
+    "expected": "DUPLICATE",
+    "actual": {
+      "id": "Q1",
+      "event": "tick",
+      "now": 1441,
+      "action": "DUPLICATE"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / reply at 1442",
+    "input": {
+      "quote": "Q1",
+      "event": "reply",
+      "minute": 1442
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q1",
+      "event": "reply",
+      "now": 1442,
+      "action": "STOP",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q1 / tick at 2900",
+    "input": {
+      "quote": "Q1",
+      "event": "tick",
+      "minute": 2900
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q1",
+      "event": "tick",
+      "now": 2900,
+      "action": "BLOCKED",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q2 / open at 0",
+    "input": {
+      "quote": "Q2",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q2",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q2 / reply at 90",
+    "input": {
+      "quote": "Q2",
+      "event": "reply",
+      "minute": 90
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q2",
+      "event": "reply",
+      "now": 90,
+      "action": "STOP",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q2 / tick at 1440",
+    "input": {
+      "quote": "Q2",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q2",
+      "event": "tick",
+      "now": 1440,
+      "action": "BLOCKED",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q3 / open at 0",
+    "input": {
+      "quote": "Q3",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q3",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q3 / accepted at 90",
+    "input": {
+      "quote": "Q3",
+      "event": "accepted",
+      "minute": 90
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q3",
+      "event": "accepted",
+      "now": 90,
+      "action": "STOP",
+      "reason": "accepted"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q3 / tick at 1440",
+    "input": {
+      "quote": "Q3",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q3",
+      "event": "tick",
+      "now": 1440,
+      "action": "BLOCKED",
+      "reason": "accepted"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q4 / open at 0",
+    "input": {
+      "quote": "Q4",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q4",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q4 / declined at 90",
+    "input": {
+      "quote": "Q4",
+      "event": "declined",
+      "minute": 90
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q4",
+      "event": "declined",
+      "now": 90,
+      "action": "STOP",
+      "reason": "declined"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q4 / tick at 1440",
+    "input": {
+      "quote": "Q4",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q4",
+      "event": "tick",
+      "now": 1440,
+      "action": "BLOCKED",
+      "reason": "declined"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q5 / open at 0",
+    "input": {
+      "quote": "Q5",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q5",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q5 / unsubscribe at 90",
+    "input": {
+      "quote": "Q5",
+      "event": "unsubscribe",
+      "minute": 90
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q5",
+      "event": "unsubscribe",
+      "now": 90,
+      "action": "STOP",
+      "reason": "unsubscribe"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q5 / tick at 1440",
+    "input": {
+      "quote": "Q5",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q5",
+      "event": "tick",
+      "now": 1440,
+      "action": "BLOCKED",
+      "reason": "unsubscribe"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q6 / reply at 1",
+    "input": {
+      "quote": "Q6",
+      "event": "reply",
+      "minute": 1
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q6",
+      "event": "reply",
+      "now": 1,
+      "action": "STOP",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q6 / open at 3",
+    "input": {
+      "quote": "Q6",
+      "event": "open",
+      "minute": 3
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q6",
+      "event": "open",
+      "now": 3,
+      "action": "BLOCKED",
+      "reason": "reply"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q7 / tick at 2",
+    "input": {
+      "quote": "Q7",
+      "event": "tick",
+      "minute": 2
+    },
+    "expected": "REVIEW",
+    "actual": {
+      "id": "Q7",
+      "event": "tick",
+      "now": 2,
+      "action": "REVIEW"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q7 / unknown at 2",
+    "input": {
+      "quote": "Q7",
+      "event": "unknown",
+      "minute": 2
+    },
+    "expected": "REJECT",
+    "actual": {
+      "action": "REJECT"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q8 / open at 0",
+    "input": {
+      "quote": "Q8",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q8",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q8 / tick at 1440",
+    "input": {
+      "quote": "Q8",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "DRAFT",
+    "actual": {
+      "id": "Q8",
+      "event": "tick",
+      "now": 1440,
+      "action": "DRAFT",
+      "draft": "Hi, do you have any questions about quote Q8? I can clarify the scope or timing."
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q9 / open at 0",
+    "input": {
+      "quote": "Q9",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q9",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q9 / booked at 5",
+    "input": {
+      "quote": "Q9",
+      "event": "booked",
+      "minute": 5
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q9",
+      "event": "booked",
+      "now": 5,
+      "action": "STOP",
+      "reason": "booked"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q9 / tick at 1440",
+    "input": {
+      "quote": "Q9",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q9",
+      "event": "tick",
+      "now": 1440,
+      "action": "BLOCKED",
+      "reason": "booked"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q9 / open at 1441",
+    "input": {
+      "quote": "Q9",
+      "event": "open",
+      "minute": 1441
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q9",
+      "event": "open",
+      "now": 1441,
+      "action": "BLOCKED",
+      "reason": "booked"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q10 / open at 0",
+    "input": {
+      "quote": "Q10",
+      "event": "open",
+      "minute": 0
+    },
+    "expected": "SCHEDULE",
+    "actual": {
+      "id": "Q10",
+      "event": "open",
+      "now": 0,
+      "action": "SCHEDULE",
+      "due": 1440
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q10 / tick at 1440",
+    "input": {
+      "quote": "Q10",
+      "event": "tick",
+      "minute": 1440
+    },
+    "expected": "DRAFT",
+    "actual": {
+      "id": "Q10",
+      "event": "tick",
+      "now": 1440,
+      "action": "DRAFT",
+      "draft": "Hi, do you have any questions about quote Q10? I can clarify the scope or timing."
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q10 / booked at 1441",
+    "input": {
+      "quote": "Q10",
+      "event": "booked",
+      "minute": 1441
+    },
+    "expected": "STOP",
+    "actual": {
+      "id": "Q10",
+      "event": "booked",
+      "now": 1441,
+      "action": "STOP",
+      "reason": "booked"
+    }
+  },
+  {
+    "flow": 2,
+    "case": "Q10 / tick at 1500",
+    "input": {
+      "quote": "Q10",
+      "event": "tick",
+      "minute": 1500
+    },
+    "expected": "BLOCKED",
+    "actual": {
+      "id": "Q10",
+      "event": "tick",
+      "now": 1500,
+      "action": "BLOCKED",
+      "reason": "booked"
+    }
+  }
+]
