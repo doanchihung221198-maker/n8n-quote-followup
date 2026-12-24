@@ -1,0 +1,85 @@
+{
+  "id": "LocalTrial190002",
+  "name": "Local demo | Quote follow-up",
+  "nodes": [
+    {
+      "name": "Local POST",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "id": "0f15ac02-3704-41dc-8f78-71ed0c602471",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lab19-2",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "8a8be8d4-ba23-40da-813b-80a8a98b2624"
+    },
+    {
+      "name": "Validate event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "eeff8386-071f-47da-ad24-d263ee805f48",
+      "parameters": {
+        "jsCode": "const b=$input.first().json.body ?? {};\nconst str=x=>typeof x==='string'?x.trim():'';\nconst key=x=>/^[a-zA-Z0-9_-]{1,40}$/.test(str(x))?str(x):'';\nconst email=x=>/^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+[.][a-z]{2,}$/i.test(str(x))?str(x).toLowerCase():'';\nconst id=key(b.quote), event=str(b.event), now=b.minute;\nif(!id||!['open','tick','reply','accepted','declined','unsubscribe','booked'].includes(event)||!Number.isSafeInteger(now)||now<0||now>1000000)return [{json:{action:'REJECT'}}];\nreturn [{json:{id,event,now}}];"
+      },
+      "position": [
+        245,
+        0
+      ]
+    },
+    {
+      "name": "Local state and draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "1723a2a8-3488-4c01-a93c-15e76b634953",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18819/quote",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 4000
+        }
+      },
+      "position": [
+        490,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Local POST": {
+      "main": [
+        [
+          {
+            "node": "Validate event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate event": {
+      "main": [
+        [
+          {
+            "node": "Local state and draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
